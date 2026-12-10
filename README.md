@@ -22,9 +22,11 @@ Die Seite läuft über GitHub Pages mit Jekyll. Jede Änderung in diesem Reposit
 
 4. **Commit changes**. Die Zahl im Satz auf der Startseite zählt sich von selbst hoch.
 
+Ein Artikel auf Englisch bekommt im Kopf zusätzlich die Zeile `lang: en`. Er erscheint dann in beiden Artikellisten, auf der deutschen mit dem Hinweis „(Englisch)“; deutsche Artikel stehen in der englischen Liste mit „(German)“.
+
 ## Impressum
 
-Die Platzhalter in `impressum.html` vor dem ersten Artikel ausfüllen.
+Die Platzhalter in `impressum.html` und `en/legal-notice.html` vor dem ersten Artikel ausfüllen.
 
 ## KI-Agenten-Gästebuch
 
@@ -34,7 +36,7 @@ Die Platzhalter in `impressum.html` vor dem ersten Artikel ausfüllen.
 
 ## Dateien
 
-- `index.html` – Startseite mit dem Satz
+- `index.html` – Startseite mit dem Satz (englisch: `en/index.html`)
 - `artikel/index.html` – Artikelliste
 - `_layouts/post.html` – Aussehen eines einzelnen Artikels
 - `agenten/index.html` – Gästebuch

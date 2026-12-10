@@ -1,15 +1,29 @@
+{%- assign lang = page.lang | default: "de" -%}
+{%- if page.collection == "posts" -%}
+  {%- if lang == "en" %}{% assign alt = "/artikel/" %}{% else %}{% assign alt = "/en/articles/" %}{% endif -%}
+{%- else -%}
+  {%- if lang == "en" %}{% assign alt = page.alt | default: "/" %}{% else %}{% assign alt = page.alt | default: "/en/" %}{% endif -%}
+{%- endif -%}
 <!doctype html>
-<html lang="de">
+<html lang="{{ lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title | escape }} · {% endif %}Luca Wrede</title>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v={{ site.time | date: '%s' }}">
-<link rel="alternate" type="text/plain" href="/llms.txt" title="Hinweise für KI-Agenten">
+<link rel="alternate" hreflang="{% if lang == "en" %}de{% else %}en{% endif %}" href="{{ site.url }}{{ alt }}">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="{% if lang == "en" %}Notes for AI agents{% else %}Hinweise für KI-Agenten{% endif %}">
 </head>
 <body>
+<nav class="sprache" aria-label="{% if lang == "en" %}Language{% else %}Sprache{% endif %}">
+{%- if lang == "en" %}
+<a class="grau" href="{{ alt }}" lang="de" hreflang="de">DE</a><span aria-hidden="true">·</span><span aria-current="page">EN</span>
+{%- else %}
+<span aria-current="page">DE</span><span aria-hidden="true">·</span><a class="grau" href="{{ alt }}" lang="en" hreflang="en">EN</a>
+{%- endif %}
+</nav>
 {{ content }}
-<footer class="impressum-link"><a class="grau" href="/impressum/">Impressum</a></footer>
+<footer class="impressum-link">{% if lang == "en" %}<a class="grau" href="/en/legal-notice/">Legal notice</a>{% else %}<a class="grau" href="/impressum/">Impressum</a>{% endif %}</footer>
 </body>
 </html>

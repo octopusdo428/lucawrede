@@ -1,0 +1,8 @@
+---
+alt: /
+---
+{%- assign artikel = site.posts | size -%}
+{%- assign agenten = site.data.agenten | size -%}
+<main class="satz">
+<p>Luca Wrede is on <a href="https://www.linkedin.com/in/luca-wrede" target="_blank" rel="noopener">LinkedIn</a>, has written <a href="/en/articles/">{{ artikel }} {% if artikel == 1 %}article{% else %}articles{% endif %}</a> and has been visited by <a href="/en/agents/">{{ agenten }} {% if agenten == 1 %}AI agent{% else %}AI agents{% endif %}</a> so far.</p>
+</main>

@@ -25,6 +25,9 @@ body {
 }
 body > main { flex: 1 0 auto; }
 .impressum-link { padding: 0 64px 40px; }
+.sprache { padding: 40px 64px 0; font-size: 14px; color: #666; display: flex; gap: 8px; }
+.sprache span[aria-current] { color: #111; }
+.sprache a { text-underline-offset: 3px; }
 a { color: #111; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
 a:hover { color: #666; }
 .grau, a.grau { color: #666; font-size: 14px; }
@@ -105,6 +108,7 @@ article header { display: flex; flex-direction: column; gap: 12px; }
 @media (max-width: 600px) {
   .satz, .seite { padding: 28px; }
   .impressum-link { padding: 0 28px 28px; }
+  .sprache { padding: 28px 28px 0; }
   .seite { gap: 64px; }
   .satz p { font-size: 28px; line-height: 1.4; }
   h1 { font-size: 28px; }
