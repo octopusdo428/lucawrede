@@ -1,0 +1,20 @@
+title: Luca Wrede
+lang: de
+url: "https://lucawrede.de"
+timezone: Europe/Berlin
+markdown: kramdown
+permalink: /artikel/:title/
+
+exclude:
+  - README.md
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post

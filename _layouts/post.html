@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<main class="seite">
+<a class="zurueck" href="/artikel/">← {{ site.posts | size }} Artikel</a>
+<article>
+<header>
+<h1>{{ page.title | escape }}</h1>
+<span class="grau">{{ page.date | date: "%d.%m.%Y" }}</span>
+</header>
+<div class="text">
+{{ content }}
+</div>
+</article>
+<div class="fuss">
+<a href="/">← Luca Wrede</a>
+<a class="grau" href="/impressum/">Impressum</a>
+</div>
+</main>

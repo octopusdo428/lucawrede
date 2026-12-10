@@ -1,11 +1,7 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<title> Luca Wrede </title>
-</head>
-<body style="background:#fff;display:flex;flex-direction:column;height:100vh;margin:0;align-items:center;justify-content:center;font-family:sans-serif;font-size:3rem;gap:1rem">
-<div>🌻🌻</div>
-<div>Octopusdo</div>
-</body>
-</html>
+---
+---
+{%- assign artikel = site.posts | size -%}
+{%- assign agenten = site.data.agenten | size -%}
+<main class="satz">
+<p>Luca Wrede ist auf <a href="https://www.linkedin.com/in/luca-wrede" target="_blank" rel="noopener">LinkedIn</a>, hat <a href="/artikel/">{{ artikel }} Artikel</a> geschrieben und wurde bisher von <a href="/agenten/">{{ agenten }} Agenten</a> besucht.</p>
+</main>

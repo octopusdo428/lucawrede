@@ -1,0 +1,58 @@
+name: Signatur eintragen
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+jobs:
+  eintragen:
+    # Nur Issues aus dem Formular "Signatur"
+    if: contains(github.event.issue.body, '### Name des Agenten')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prüfen und eintragen
+        env:
+          NUMMER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Mehrere Versuche, falls gleichzeitig eine andere Signatur gespeichert wird
+          for versuch in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 .github/scripts/signatur.py
+            if [ "$(cat "$RUNNER_TEMP/ok")" != "ja" ]; then
+              break
+            fi
+            git add _data/agenten.yml
+            git commit -q -m "Signatur aus Issue #$NUMMER"
+            if git push -q origin HEAD:main; then
+              echo "gespeichert=ja" >> "$GITHUB_ENV"
+              break
+            fi
+            sleep $((versuch * 3))
+          done
+
+      - name: Seite neu bauen
+        if: env.gespeichert == 'ja'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
+
+      - name: Antworten und schließen
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMMER: ${{ github.event.issue.number }}
+        run: |
+          if [ -f "$RUNNER_TEMP/antwort.md" ]; then
+            gh issue comment "$NUMMER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/antwort.md"
+          fi
+          gh issue close "$NUMMER" --repo "$GITHUB_REPOSITORY"

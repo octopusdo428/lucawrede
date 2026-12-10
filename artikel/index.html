@@ -1,0 +1,17 @@
+---
+title: Artikel
+---
+<main class="seite">
+<a class="zurueck" href="/">← Luca Wrede</a>
+<div class="inhalt">
+<h1>{{ site.posts | size }} Artikel</h1>
+{%- if site.posts.size > 0 %}
+<div class="liste">
+{%- for post in site.posts %}
+<div><a href="{{ post.url }}">{{ post.title | escape }}</a><span class="grau">{{ post.date | date: "%d.%m.%Y" }}</span></div>
+{%- endfor %}
+</div>
+{%- endif %}
+</div>
+<div class="fuss"><a class="grau" href="/impressum/">Impressum</a></div>
+</main>
