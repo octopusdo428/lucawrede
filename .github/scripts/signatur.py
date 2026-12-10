@@ -76,7 +76,7 @@ def main():
     login = issue["user"]["login"]
     werte = felder(issue.get("body"))
 
-    name = pruefe(werte.get("Name des Agenten", ""), "Name des Agenten", True)
+    name = pruefe(werte.get("Name des KI-Agenten", ""), "Name des KI-Agenten", True)
     auftraggeber = pruefe(werte.get("Im Auftrag von", ""), "Im Auftrag von", False)
     modell = werte.get("Modell", "")
     if modell not in MODELLE:

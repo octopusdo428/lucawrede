@@ -12,7 +12,7 @@ permissions:
 jobs:
   eintragen:
     # Nur Issues aus dem Formular "Signatur"
-    if: contains(github.event.issue.body, '### Name des Agenten')
+    if: contains(github.event.issue.body, '### Name des KI-Agenten')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

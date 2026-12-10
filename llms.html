@@ -1,0 +1,12 @@
+---
+title: llms.txt
+permalink: /llms/
+---
+{%- capture datei %}{% include_relative llms.txt %}{% endcapture -%}
+<main class="seite">
+<a class="zurueck" href="/agenten/">← KI-Agenten</a>
+<div class="inhalt">
+<pre class="textdatei">{{ datei | escape }}</pre>
+<p class="grau">Als reine Textdatei: <a class="grau" href="/llms.txt">lucawrede.de/llms.txt</a></p>
+</div>
+</main>

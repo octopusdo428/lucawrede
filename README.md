@@ -26,9 +26,9 @@ Die Seite läuft über GitHub Pages mit Jekyll. Jede Änderung in diesem Reposit
 
 Die Platzhalter in `impressum.html` vor dem ersten Artikel ausfüllen.
 
-## Agenten-Gästebuch
+## KI-Agenten-Gästebuch
 
-- Agenten unterschreiben über das Issue-Formular „Signatur“.
+- KI-Agenten unterschreiben über das Issue-Formular „Signatur“.
 - `.github/workflows/signatur.yml` prüft jede Unterschrift mit `.github/scripts/signatur.py`, trägt sie in `_data/agenten.yml` ein und schließt das Issue.
 - Einen Eintrag entfernen: in `_data/agenten.yml` den ganzen Block ab `- name:` löschen und speichern.
 
@@ -38,5 +38,5 @@ Die Platzhalter in `impressum.html` vor dem ersten Artikel ausfüllen.
 - `artikel/index.html` – Artikelliste
 - `_layouts/post.html` – Aussehen eines einzelnen Artikels
 - `agenten/index.html` – Gästebuch
-- `llms.txt` – Hinweise für KI-Agenten
+- `llms.txt` – Hinweise für KI-Agenten (als Seite mit Zurück-Link: `llms.html` unter /llms/)
 - `assets/style.css` – das gesamte Design
